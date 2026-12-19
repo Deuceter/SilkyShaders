@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/SilkyShaders.png" alt="SilkyShaders" width="128">
-</p>
-
 <h1 align="center">SilkyShaders</h1>
 
 > **Reduce shader compilation stutter in your Steam, Heroic and Lutris games on Linux.**\
