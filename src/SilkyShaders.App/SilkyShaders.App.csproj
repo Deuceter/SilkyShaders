@@ -1,0 +1,107 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\SilkyShaders.Core\SilkyShaders.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Photino.NET" Version="4.0.16" />
+  </ItemGroup>
+
+  <ItemGroup>
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net11.0</TargetFramework>
+    <AssemblyName>SilkyShaders.App</AssemblyName>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+
+  <ItemGroup>
+    <None Include="SilkyShaders.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="bowtie.png"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- silky-bundled-fossilize-tools -->
+  <ItemGroup>
+    <None Include="tools/fossilize/linux-x64/fossilize-merge-db" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="tools/fossilize/linux-x64/fossilize-list" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="tools/fossilize/linux-x64/fossilize-replay" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="../SilkyShaders.Core/Native/d3d12.dll"
+          Link="Native/d3d12.dll"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+    <None Include="../SilkyShaders.Core/Native/silkyshaders.exe"
+          Link="Native/silkyshaders.exe"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <Target Name="CopySilkyNativeHelpers" AfterTargets="Publish">
+    <PropertyGroup>
+      <SilkyNativeSource>$(MSBuildProjectDirectory)/../SilkyShaders.Core/Native</SilkyNativeSource>
+    </PropertyGroup>
+
+    <Error Condition="!Exists('$(SilkyNativeSource)/d3d12.dll')"
+           Text="Missing native helper: d3d12.dll" />
+    <Error Condition="!Exists('$(SilkyNativeSource)/silkyshaders.exe')"
+           Text="Missing native helper: silkyshaders.exe" />
+
+    <MakeDir Directories="$(PublishDir)Native" />
+
+    <Copy SourceFiles="$(SilkyNativeSource)/d3d12.dll"
+          DestinationFolder="$(PublishDir)Native" />
+
+    <Copy SourceFiles="$(SilkyNativeSource)/silkyshaders.exe"
+          DestinationFolder="$(PublishDir)Native" />
+
+    <Message Importance="high"
+             Text="SilkyShaders: copied Windows Proton helpers into $(PublishDir)Native" />
+    </Target>
+    <Target Name="CopySilkyLicenseFiles" AfterTargets="Publish">
+      <PropertyGroup>
+        <SilkyLicenseSourceRoot>$(MSBuildProjectDirectory)/../..</SilkyLicenseSourceRoot>
+      </PropertyGroup>
+
+      <ItemGroup>
+        <SilkyReleaseDocs Include="$(SilkyLicenseSourceRoot)/README.md" />
+        <SilkyReleaseDocs Include="$(SilkyLicenseSourceRoot)/LICENSE" />
+        <SilkyReleaseDocs Include="$(SilkyLicenseSourceRoot)/LICENSE-EXCEPTION.txt" />
+        <SilkyReleaseDocs Include="$(SilkyLicenseSourceRoot)/THIRD-PARTY-NOTICES.md" />
+
+        <SilkyReleaseAssets Include="$(SilkyLicenseSourceRoot)/assets/Main2.png" />
+        <SilkyReleaseAssets Include="$(SilkyLicenseSourceRoot)/assets/SilkyShadersMain.png" />
+        <SilkyReleaseAssets Include="$(SilkyLicenseSourceRoot)/assets/Basic.png" />
+        <SilkyReleaseAssets Include="$(SilkyLicenseSourceRoot)/assets/Advanced.png" />
+      </ItemGroup>
+
+      <Error Condition="!Exists('%(SilkyReleaseDocs.Identity)')"
+             Text="Missing required release documentation: %(SilkyReleaseDocs.Identity)" />
+
+      <Error Condition="!Exists('%(SilkyReleaseAssets.Identity)')"
+             Text="Missing required README image: %(SilkyReleaseAssets.Identity)" />
+
+      <Copy SourceFiles="@(SilkyReleaseDocs)"
+            DestinationFolder="$(PublishDir)"
+            SkipUnchangedFiles="true" />
+
+      <MakeDir Directories="$(PublishDir)assets" />
+
+      <Copy SourceFiles="@(SilkyReleaseAssets)"
+            DestinationFolder="$(PublishDir)assets"
+            SkipUnchangedFiles="true" />
+
+      <Message Importance="high"
+               Text="SilkyShaders: copied README, screenshots, license and third-party notices into $(PublishDir)" />
+      </Target>
+</Project>

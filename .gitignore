@@ -1,0 +1,40 @@
+# Build artifacts
+bin/
+obj/
+src/publish/
+*.user
+*.suo
+.vs/
+.idea/
+
+# Session backups
+*.bak
+*.bak-*
+*.bak.*
+*.orig
+*.rej
+*.tmp
+*~
+
+# Logs and test output
+*.log
+build.log
+TestResults/
+
+# Release artifacts (go to GitHub Releases, not git)
+*.AppImage
+*.tar.gz
+*.zip
+
+# Local-only configuration and secrets
+.env
+.env.*
+appsettings.*.local.json
+
+# Local application data
+settings.json
+*.local
+
+# IDE and operating system files
+.DS_Store
+Thumbs.db

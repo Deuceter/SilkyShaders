@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SilkyShaders.App/SilkyShaders.App.csproj" />
+    <Project Path="src/SilkyShaders.Cli/SilkyShaders.Cli.csproj" />
+    <Project Path="src/SilkyShaders.Core/SilkyShaders.Core.csproj" />
+  </Folder>
+  </Solution>
