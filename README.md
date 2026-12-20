@@ -42,6 +42,14 @@ Depending on the game and its graphics API, SilkyShaders can:
 
 The preparation method depends on the game, engine, graphics API and available data. Some games can be analysed from their files alone; others need a recording session to capture pipeline information that cannot be reliably reconstructed.
 
+
+
+https://github.com/user-attachments/assets/bb1b6a70-4c4e-4899-8c6b-d109b0dc5ca2
+
+
+
+
+
 ## AMD testing
 
 SilkyShaders is developed and tested on AMD Radeon hardware using Mesa RADV.
