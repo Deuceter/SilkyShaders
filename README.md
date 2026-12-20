@@ -159,7 +159,7 @@ Recording captures pipeline creation information from supported games while they
 
 Recording is particularly useful when game files contain shader data but do not expose enough information to build the corresponding pipelines.
 
-## Anti-cheat and safety
+## 🔴 IMPORTANT — ANTI-CHEAT SAFETY WARNING
 
 Games with anti-cheat systems can impose restrictions on files and software that interact with the game process.
 
